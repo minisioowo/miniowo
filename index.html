@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3ff"><title>일본어 단어장</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7fb;color:#292631;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif}.app{max-width:620px;margin:auto;padding:22px 18px 100px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.title{font-size:27px;font-weight:800}.sub{color:#8a8494;font-size:13px;margin-top:4px}.plus{width:45px;height:45px;border-radius:15px;background:#7561d8;color:white;font-size:27px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#fff;border:1px solid #ece9f1;border-radius:22px;padding:19px;min-height:125px;box-shadow:0 5px 18px #00000008}.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}.label{color:#817b8c;font-size:14px}.num{font-size:34px;font-weight:800;margin-top:7px}.arrow{font-size:28px;color:#7561d8}.section{margin-top:27px}.section h2{font-size:18px;margin:0 0 12px}.barbg{height:10px;border-radius:10px;background:#e8e5ed;overflow:hidden}.bar{height:100%;width:0;background:#7561d8}.small{font-size:13px;color:#8a8494;margin-top:7px}.list{display:flex;flex-direction:column;gap:9px}.word{background:#fff;border:1px solid #ece9f1;border-radius:17px;padding:14px 16px;display:flex;justify-content:space-between}.jp{font-weight:750}.reading,.meaning{font-size:13px;color:#827c8d;margin-top:3px}.empty{text-align:center;color:#8a8494;padding:45px 10px}.page{display:none}.page.active{display:block}.nav{position:fixed;bottom:0;left:0;right:0;display:flex;max-width:620px;margin:auto;background:#fffffff2;backdrop-filter:blur(14px);border-top:1px solid #e9e6ee;padding:9px 12px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav button{flex:1;background:none;color:#817b8c;padding:5px;border-radius:12px}.nav button.on{color:#7561d8;font-weight:800}.modal{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;z-index:10}.modal.on{display:flex}.sheet{width:100%;max-width:620px;margin:auto;background:white;border-radius:27px 27px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}.x{float:right;border:0;background:#f1eff5;width:35px;height:35px;border-radius:50%;font-size:20px}.primary,.secondary{width:100%;border:0;border-radius:15px;padding:14px;font-weight:700}.primary{background:#7561d8;color:#fff}.secondary{background:#f0eef4;color:#292631;margin-top:9px}.drop{border:2px dashed #d8d2e3;border-radius:20px;padding:22px;text-align:center;margin:15px 0}.reviewcard{background:#fff;border:1px solid #ece9f1;border-radius:25px;padding:55px 20px;text-align:center;margin:20px 0}.bigjp{font-size:40px;font-weight:800}.bigread{font-size:20px;color:#817b8c;margin-top:10px}.answer{font-size:22px;font-weight:750;margin-top:22px}.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.rates button{border:0;background:#f0eef4;border-radius:13px;padding:12px 3px}.field{width:100%;padding:12px;border:1px solid #e4e0e9;border-radius:12px;margin:6px 0}.notice{background:#f5f2ff;padding:12px;border-radius:14px;font-size:13px;color:#655b7b}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script></head>
+<body>
+<main class="app">
+<section id="home" class="page active">
+<div class="top"><div><div class="title">일본어 단어장</div><div class="sub" id="today"></div></div><button class="plus" id="addBtn">＋</button></div>
+<div class="cards">
+<button class="card wide" id="todayBtn"><div><div class="label">📖 오늘 외울 단어</div><div class="num" id="todayN">0</div></div><div class="arrow">›</div></button>
+<button class="card" id="reviewBtn"><div class="label">🔄 복습할 단어</div><div class="num" id="reviewN">0</div></button>
+<button class="card" id="wordsBtn"><div class="label">📚 단어장</div><div class="num" id="wordsN">0</div></button>
+</div>
+<div class="section"><h2>오늘의 진행</h2><div class="barbg"><div class="bar" id="bar"></div></div><div class="small" id="progress"></div></div>
+<div class="section"><h2>최근 추가한 단어</h2><div class="list" id="recent"></div></div>
+</section>
+
+<section id="words" class="page"><div class="top"><div><div class="title">단어장</div><div class="sub">내가 아직 완전히 익히지 못한 단어</div></div><button class="plus" id="addBtn2">＋</button></div><div class="list" id="wordList"></div></section>
+
+<section id="study" class="page"><div class="top"><div><div class="title">암기하기</div><div class="sub" id="count"></div></div><button class="x" id="studyClose">×</button></div><div id="studyBox"></div></section>
+</main>
+<nav class="nav"><button id="navHome">🏠<br>홈</button><button id="navWords">📚<br>단어장</button><button id="navAdd">📷<br>추가</button></nav>
+
+<div class="modal" id="addModal"><div class="sheet"><button class="x" id="closeAdd">×</button><h2>단어 추가</h2><p class="sub">일본어 단어가 있는 사진을 선택하면 글자를 추출해요.</p><div class="drop"><input id="photo" type="file" accept="image/*" capture="environment"><div id="photoStatus">📷 사진 찍기 / 사진 선택</div></div><div id="photoResult"></div><button class="secondary" id="manual">✏️ 직접 입력</button></div></div>
+
+<script>
+const KEY="jp_vocab_v3";let W=[];let queue=[],idx=0;
+const $=id=>document.getElementById(id);
+function load(){try{W=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){W=[]}}
+function save(){localStorage.setItem(KEY,JSON.stringify(W));render()}
+function date(){return new Date().toISOString().slice(0,10)}
+function escape(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(id){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));$(id).classList.add("active");$("navHome").classList.toggle("on",id==="home");$("navWords").classList.toggle("on",id==="words");render()}
+function openAdd(){$("addModal").classList.add("on")}
+function closeAdd(){$("addModal").classList.remove("on")}
+function due(w){return !w.due||w.due<=date()}
+function render(){
+ let today=W.filter(w=>w.level===0&&due(w)), rev=W.filter(w=>w.level>0&&due(w));
+ $("todayN").textContent=today.length;$("reviewN").textContent=rev.length;$("wordsN").textContent=W.filter(w=>w.level<5).length;
+ let done=W.filter(w=>w.last===date()).length,total=Math.max(today.length+rev.length,1);$("bar").style.width=Math.min(100,done/total*100)+"%";$("progress").textContent=`오늘 ${done}/${today.length+rev.length}개 학습`;
+ $("recent").innerHTML=W.slice(-6).reverse().map(row).join("")||'<div class="empty">아직 단어가 없어요.<br>📷 사진으로 추가해보세요.</div>';
+ $("wordList").innerHTML=W.filter(w=>w.level<5).map(row).join("")||'<div class="empty">단어장이 비어 있어요.</div>';
+}
+function row(w){return `<div class="word"><div><div class="jp">${escape(w.jp)}</div><div class="reading">${escape(w.reading||"읽기 미입력")}</div><div class="meaning">${escape(w.meaning||"뜻 미입력")}</div></div><div class="reading">${w.level===0?"NEW":w.level>=4?"✨":"복습"}</div></div>`}
+function start(type){queue=W.filter(w=>type==="review"?w.level>0&&due(w):(w.level===0&&due(w))).slice(0,30);idx=0;go("study");card()}
+function card(){
+ $("count").textContent=queue.length?`${idx+1} / ${queue.length}`:"오늘 학습 완료";
+ if(!queue.length||idx>=queue.length){$("studyBox").innerHTML='<div class="empty">🎉 끝! 오늘 학습을 완료했어요.</div>';return}
+ let w=queue[idx];$("studyBox").innerHTML=`<div class="reviewcard"><div class="bigjp">${escape(w.jp)}</div><div class="bigread" id="read">읽기 ·•••</div><button class="secondary" id="show">읽기 + 뜻 보기</button><div class="answer" id="answer" style="display:none">${escape(w.meaning||"뜻 미입력")}</div></div><div class="rates"><button data-r="0">😵<br>몰라</button><button data-r="1">🤔<br>애매</button><button data-r="2">🙂<br>알겠음</button><button data-r="3">✨<br>완벽</button></div>`;
+ $("show").onclick=()=>{$("read").textContent=w.reading||"읽기 미입력";$("answer").style.display="block"};
+ document.querySelectorAll(".rates button").forEach(b=>b.onclick=()=>rate(+b.dataset.r));
+}
+function rate(r){let w=queue[idx],old=w.level||0;w.level=r===3?Math.min(5,old+1):r===2?Math.min(3,old+1):0;let d=[0,1,3,7,21,60][w.level]||1;w.due=new Date(Date.now()+d*864e5).toISOString().slice(0,10);w.last=date();idx++;save();card()}
+function addManual(){let jp=prompt("일본어 단어");if(!jp)return;let reading=prompt("읽기 (예: ためらう)")||"";let meaning=prompt("한국어 뜻")||"";W.push({id:Date.now(),jp,reading,meaning,level:0,due:date()});save()}
+$("addBtn").onclick=openAdd;$("addBtn2").onclick=openAdd;$("navAdd").onclick=openAdd;$("closeAdd").onclick=closeAdd;$("studyClose").onclick=()=>go("home");$("navHome").onclick=()=>go("home");$("navWords").onclick=()=>go("words");$("todayBtn").onclick=()=>start("today");$("reviewBtn").onclick=()=>start("review");$("wordsBtn").onclick=()=>go("words");$("manual").onclick=addManual;
+
+$("photo").onchange=async e=>{let f=e.target.files[0];if(!f)return;$("photoStatus").textContent="🔎 일본어 인식 중…";try{let r=await Tesseract.recognize(f,"jpn",{logger:m=>{if(m.status==="recognizing text")$("photoStatus").textContent=`🔎 인식 중… ${Math.round((m.progress||0)*100)}%`;}});let a=[...new Set(r.data.text.replace(/\\r/g,"").split(/\\n|,/).map(x=>x.trim()).filter(x=>/[ぁ-ゖァ-ヺ一-龯]/.test(x)))].slice(0,30);if(!a.length){$("photoStatus").textContent="😵 일본어를 찾지 못했어요.";return}$("photoStatus").textContent=`✅ ${a.length}개 인식 완료`;$("photoResult").innerHTML="<p><b>인식 결과</b></p>"+a.map((x,i)=>`<input class="field" id="ocr_${i}" value="${escape(x)}">`).join("")+'<button class="primary" id="saveOcr">읽기/뜻 찾아서 저장</button>';$("saveOcr").onclick=async()=>{let out=[];for(let i=0;i<a.length;i++){let jp=$("ocr_"+i)?.value.trim();if(!jp)continue;let z=await lookupJisho(jp);out.push({id:Date.now()+Math.random(),jp,reading:z.reading,meaning:z.meaning,level:0,due:date()});}W.push(...out);save();$("photoResult").innerHTML=`<div class="notice">🎉 ${out.length}개 저장 완료!</div><button class="primary" id="goStudy">바로 외우기</button>`;$("goStudy").onclick=()=>{closeAdd();start("today")};};}catch(err){$("photoStatus").textContent="⚠️ 인식 실패";console.error(err)}};async function lookupJisho(word){try{let r=await fetch("https://jisho.org/api/v1/search/words?keyword="+encodeURIComponent(word));let d=(await r.json()).data?.[0];if(!d)return{reading:"",meaning:""};return{reading:d.japanese?.find(x=>x.word===word)?.reading||d.japanese?.[0]?.reading||"",meaning:(d.senses?.[0]?.english||[]).slice(0,3).join(", ")}}catch(e){return{reading:"",meaning:""}}}load();$("today").textContent=new Intl.DateTimeFormat("ko-KR",{dateStyle:"full"}).format(new Date());$("navHome").classList.add("on");render();
+</script></body></html>
